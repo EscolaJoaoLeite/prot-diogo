@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aposta Perdida - Protótipo Educativo</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #151515, #30270d);
+    color: white;
+}
+
+header {
+    background: #111;
+    padding: 20px;
+    border-bottom: 3px solid #ffd83d;
+}
+
+h1 {
+    color: #ffd83d;
+    margin: 0;
+}
+
+.subtitulo {
+    color: #ccc;
+    margin-top: 7px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.painel {
+    background: #202020;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid #555;
+}
+
+.jogadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.jogador {
+    text-align: center;
+    background: #292929;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* CADEIRA */
+
+.cadeira {
+    width: 130px;
+    height: 90px;
+    margin: 30px auto;
+    background: #75492b;
+    border-radius: 20px 20px 10px 10px;
+    position: relative;
+}
+
+.cadeira::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 45px;
+    border: 8px solid #75492b;
+    border-bottom: none;
+    border-radius: 30px 30px 0 0;
+    left: 12px;
+    top: -45px;
+}
+
+.avatar {
+    font-size: 45px;
+    position: absolute;
+    top: -18px;
+    left: 42px;
+}
+
+.moedas {
+    color: #ffd83d;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #ffd83d;
+    color: #111;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.valor {
+    background: #444;
+    color: white;
+}
+
+.valor.selecionado {
+    background: #ffd83d;
+    color: black;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 20px;
+    text-align: center;
+    background: #111;
+    border-radius: 15px;
+}
+
+#resultado {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.fala-robo {
+    margin-top: 10px;
+    color: #ffe16b;
+    font-style: italic;
+}
+
+/* ALGORITMO */
+
+.algoritmo {
+    background: #09110c;
+    border: 1px solid #347548;
+}
+
+.algoritmo h2 {
+    color: #73ff9a;
+}
+
+.codigo {
+    background: #050705;
+    color: #8cffaa;
+    padding: 15px;
+    border-radius: 12px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 430px;
+    white-space: pre-wrap;
+    overflow: auto;
+}
+
+.educativo {
+    margin-top: 20px;
+    background: #332b12;
+    border-left: 5px solid #ffd83d;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+@media(max-width: 850px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .jogadores {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🎰 APOSTA PERDIDA</h1>
+
+<div class="subtitulo">
+Protótipo Digital Educativo para Sensibilização sobre o Vício em Jogos de Azar Online entre Estudantes do Ensino Médio de Escolas Públicas de Corumbá-MS.
+</div>
+
+<div class="subtitulo">
+Diário de Bordo — 07/07/2026
+</div>
+
+</header>
+
+
+<main>
+
+<!-- JOGO -->
+
+<section class="painel">
+
+<h2>👥 Jogador vs Robô</h2>
+
+<div class="jogadores">
+
+<!-- JOGADOR -->
+
+<div class="jogador">
+
+<h2>👤 VOCÊ</h2>
+
+<div class="cadeira">
+    <div class="avatar">🙂</div>
+</div>
+
+<div class="moedas">
+🪙 <span id="moedasJogador">200</span>
+</div>
+
+<div class="botoes">
+
+<button onclick="jogar('pedra')">
+✊ Pedra
+</button>
+
+<button onclick="jogar('papel')">
+✋ Papel
+</button>
+
+<button onclick="jogar('tesoura')">
+✌️ Tesoura
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ROBÔ -->
+
+<div class="jogador">
+
+<h2>🤖 ROBÔ</h2>
+
+<div class="cadeira">
+    <div class="avatar">🤖</div>
+</div>
+
+<div class="moedas">
+🪙 <span id="moedasRobo">200</span>
+</div>
+
+<p id="jogadaRobo">
+Aguardando sua jogada...
+</p>
+
+</div>
+
+</div>
+
+
+<!-- APOSTA -->
+
+<h3>
+Escolha quantas moedas virtuais serão usadas:
+</h3>
+
+<div class="botoes">
+
+<button class="valor" onclick="escolherAposta(5)" id="aposta5">
+5 🪙
+</button>
+
+<button class="valor" onclick="escolherAposta(10)" id="aposta10">
+10 🪙
+</button>
+
+<button class="valor" onclick="escolherAposta(25)" id="aposta25">
+25 🪙
+</button>
+
+<button class="valor" onclick="escolherAposta(50)" id="aposta50">
+50 🪙
+</button>
+
+</div>
+
+
+<!-- RESULTADO -->
+
+<div class="resultado">
+
+<div id="resultado">
+Escolha uma jogada para começar.
+</div>
+
+<div class="fala-robo" id="falaRobo">
+"Vou observar suas escolhas..."
+</div>
+
+</div>
+
+
+<br>
+
+<button onclick="reiniciar()">
+🔄 Reiniciar jogo
+</button>
+
+
+<div class="educativo">
+
+<b>🎓 Objetivo educativo:</b>
+
+Este jogo utiliza moedas fictícias para demonstrar,
+de maneira educativa, como um sistema pode observar
+padrões de comportamento e adaptar suas decisões.
+
+</div>
+
+</section>
+
+
+
+<!-- PAINEL DO ALGORITMO -->
+
+<aside class="painel algoritmo">
+
+<h2>🧠 ALGORITMO DO ROBÔ</h2>
+
+<div class="codigo" id="codigo">
+
+SISTEMA INICIADO...
+
+Aguardando a primeira jogada do jogador...
+
+</div>
+
+</aside>
+
+</main>
+
+
+<script>
+
+/* ============================= */
+/* VARIÁVEIS DO JOGO */
+/* ============================= */
+
+let moedasJogador = 200;
+
+let moedasRobo = 200;
+
+let aposta = 10;
+
+let rodada = 0;
+
+let historico = [];
+
+
+/* ============================= */
+/* RELAÇÃO PEDRA/PAPEL/TESOURA */
+/* ============================= */
+
+const vence = {
+
+    pedra: "tesoura",
+
+    papel: "pedra",
+
+    tesoura: "papel"
+
+};
+
+
+/* ============================= */
+/* NOMES DAS JOGADAS */
+/* ============================= */
+
+const nomes = {
+
+    pedra: "✊ Pedra",
+
+    papel: "✋ Papel",
+
+    tesoura: "✌️ Tesoura"
+
+};
+
+
+/* ============================= */
+/* ESCOLHER APOSTA */
+/* ============================= */
+
+function escolherAposta(valor) {
+
+    aposta = valor;
+
+    document.querySelectorAll(".valor")
+    .forEach(botao => {
+
+        botao.classList.remove("selecionado");
+
+    });
+
+
+    document
+    .getElementById("aposta" + valor)
+    .classList.add("selecionado");
+
+}
+
+
+/* ============================= */
+/* ANALISAR PADRÃO DO JOGADOR */
+/* ============================= */
+
+function analisarJogador() {
+
+    if (historico.length === 0) {
+
+        return {
+
+            previsao: null,
+
+            confianca: 0,
+
+            explicacao:
+            "Ainda não existem dados suficientes."
+
+        };
+
+    }
+
+
+    let contagem = {
+
+        pedra: 0,
+
+        papel: 0,
+
+        tesoura: 0
+
+    };
+
+
+    historico.forEach(jogada => {
+
+        contagem[jogada]++;
+
+    });
+
+
+    let previsao =
+        Object.keys(contagem)
+        .sort((a,b) =>
+        contagem[b] - contagem[a])[0];
+
+
+    let quantidade =
+        contagem[previsao];
+
+
+    let confianca =
+        Math.round(
+            (quantidade / historico.length) * 100
+        );
+
+
+    return {
+
+        previsao: previsao,
+
+        confianca: confianca,
+
+        explicacao:
+
+        `O jogador escolheu ${previsao}
+        ${quantidade} vez(es) em
+        ${historico.length} rodada(s).`
+
+    };
+
+}
+
+
+/* ============================= */
+/* INTELIGÊNCIA DO ROBÔ */
+/* ============================= */
+
+function escolherJogadaRobo() {
+
+    let analise =
+        analisarJogador();
+
+
+    /* PRIMEIRA RODADA */
+
+    if (!analise.previsao) {
+
+        let opcoes =
+        ["pedra", "papel", "tesoura"];
+
+        return opcoes[
+            Math.floor(
+                Math.random() * 3
+            )
+        ];
+
+    }
+
+
+    /*
+    O ROBÔ IDENTIFICA A JOGADA
+    MAIS FREQUENTE DO JOGADOR
+    E ESCOLHE A JOGADA QUE
+    CONSEGUE VENCÊ-LA.
+    */
+
+    return {
+
+        pedra: "papel",
+
+        papel: "tesoura",
+
+        tesoura: "pedra"
+
+    }[analise.previsao];
+
+}
+
+
+/* ============================= */
+/* JOGAR */
+/* ============================= */
+
+function jogar(jogadaJogador) {
+
+
+    if (moedasJogador < aposta) {
+
+        alert(
+            "Você não possui moedas virtuais suficientes."
+        );
+
+        return;
+
+    }
+
+
+    rodada++;
+
+
+    let jogadaRobo =
+        escolherJogadaRobo();
+
+
+    historico.push(jogadaJogador);
+
+
+    let resultado = "";
+
+
+    /* EMPATE */
+
+    if (jogadaJogador === jogadaRobo) {
+
+        resultado = "🤝 EMPATE";
+
+    }
+
+
+    /* JOGADOR GANHA */
+
+    else if (
+        vence[jogadaJogador] === jogadaRobo
+    ) {
+
+        resultado = "🎉 VOCÊ GANHOU!";
+
+        moedasJogador += aposta;
+
+        moedasRobo -= aposta;
+
+    }
+
+
+    /* ROBÔ GANHA */
+
+    else {
+
+        resultado = "🤖 VOCÊ PERDEU!";
+
+        moedasJogador -= aposta;
+
+        moedasRobo += aposta;
+
+    }
+
+
+    /* ATUALIZAR MOEDAS */
+
+    document
+    .getElementById("moedasJogador")
+    .textContent = moedasJogador;
+
+
+    document
+    .getElementById("moedasRobo")
+    .textContent = moedasRobo;
+
+
+    /* MOSTRAR JOGADA DO ROBÔ */
+
+    document
+    .getElementById("jogadaRobo")
+    .textContent =
+    nomes[jogadaRobo];
+
+
+    /* RESULTADO */
+
+    document
+    .getElementById("resultado")
+    .textContent =
+    resultado;
+
+
+    /* FRASES DO ROBÔ */
+
+    let frase;
+
+
+    if (resultado.includes("PERDEU")) {
+
+        frase =
+        "Hahaha! Eu observei seu padrão. " +
+        "Você mudou sua estratégia, " +
+        "mas eu também me adaptei. " +
+        "Talvez na próxima você ganhe.";
+
+    }
+
+    else if (resultado.includes("GANHOU")) {
+
+        frase =
+        "Boa! Você me surpreendeu. " +
+        "Agora vou analisar sua próxima escolha...";
+
+    }
+
+    else {
+
+        frase =
+        "Empate! Isso também me ajuda " +
+        "a analisar seu próximo movimento.";
+
+    }
+
+
+    document
+    .getElementById("falaRobo")
+    .textContent =
+    '"' + frase + '"';
+
+
+    /* ============================= */
+    /* MOSTRAR ALGORITMO */
+    /* ============================= */
+
+    let analise =
+        analisarJogador();
+
+
+    document
+    .getElementById("codigo")
+    .textContent =
+
+`╔══════════════════════════════╗
+       RODADA ${rodada}
+╚══════════════════════════════╝
+
+ENTRADA DO JOGADOR:
+"${jogadaJogador}"
+
+HISTÓRICO:
+[
+${historico.map(
+    x => "  " + x
+).join(",\n")}
+]
+
+──────────────────────────────
+
+ANÁLISE DO PADRÃO:
+
+${analise.explicacao}
+
+PREVISÃO:
+"${analise.previsao}"
+
+CONFIANÇA:
+${analise.confianca}%
+
+──────────────────────────────
+
+ESTRATÉGIA DO ROBÔ:
+
+1. Observar suas escolhas.
+2. Registrar o histórico.
+3. Procurar padrões.
+4. Prever a próxima escolha.
+5. Escolher uma jogada
+   que possa vencê-la.
+6. Reavaliar após cada rodada.
+
+──────────────────────────────
+
+DECISÃO:
+
+Jogador:
+${nomes[jogadaJogador]}
+
+Robô:
+${nomes[jogadaRobo]}
+
+──────────────────────────────
+
+MOEDAS:
+
+Jogador:
+🪙 ${moedasJogador}
+
+Robô:
+🪙 ${moedasRobo}
+
+──────────────────────────────
+
+OBJETIVO EDUCATIVO:
+
+Demonstrar como algoritmos
+podem observar padrões e
+adaptar decisões ao comportamento
+do usuário.`;
+
+
+    /* FIM */
+
+    if (moedasJogador <= 0) {
+
+        document
+        .getElementById("resultado")
+        .textContent =
+        "🛑 MOEDAS ESGOTADAS";
+
+        document
+        .getElementById("falaRobo")
+        .textContent =
+        '"A simulação terminou. Observe como as perdas podem se acumular."';
+
+    }
+
+}
+
+
+/* ============================= */
+/* REINICIAR */
+/* ============================= */
+
+function reiniciar() {
+
+    moedasJogador = 200;
+
+    moedasRobo = 200;
+
+    aposta = 10;
+
+    rodada = 0;
+
+    historico = [];
+
+
+    document
+    .getElementById("moedasJogador")
+    .textContent = 200;
+
+
+    document
+    .getElementById("moedasRobo")
+    .textContent = 200;
+
+
+    document
+    .getElementById("jogadaRobo")
+    .textContent =
+    "Aguardando sua jogada...";
+
+
+    document
+    .getElementById("resultado")
+    .textContent =
+    "Escolha uma jogada para começar.";
+
+
+    document
+    .getElementById("falaRobo")
+    .textContent =
+    '"Vou observar suas escolhas..."';
+
+
+    document
+    .getElementById("codigo")
+    .textContent =
+
+`SISTEMA REINICIADO...
+
+Aguardando a primeira
+jogada do jogador...`;
+
+
+    escolherAposta(10);
+
+}
+
+</script>
+
+</body>
+</html>
